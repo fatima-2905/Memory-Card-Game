@@ -1,0 +1,141 @@
+/* General Styling */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #f6d365, #fda085);
+  color: #333;
+}
+
+header {
+  padding: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.controls {
+  margin: 15px;
+}
+
+#stats {
+  display: inline-block;
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+button, select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #ff6b6b;
+  color: #fff;
+  font-weight: bold;
+}
+
+button:hover, select:hover {
+  background: #ff4f4f;
+}
+
+#game-board {
+  display: grid;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px auto;
+  max-width: 95vw; /* Keeps it within screen */
+}
+
+/* Card Styling (Dynamic size) */
+.card {
+  position: relative;
+  width: 18vw;       /* Responsive width */
+  height: 18vw;      /* Keep square shape */
+  max-width: 100px;  /* Don’t grow too big */
+  max-height: 100px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card .front, .card .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6vw;       /* Emoji scales with card */
+  max-font-size: 2rem;  /* Limit max size */
+  transition: transform 0.6s;
+}
+
+.card .front {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+.card .back {
+  background: #fff;
+  border: 2px solid #ff6b6b;
+  transform: rotateY(180deg);
+}
+
+.card.flipped .front {
+  transform: rotateY(180deg);
+}
+
+.card.flipped .back {
+  transform: rotateY(0);
+}
+
+.card.matched {
+  background: #4CAF50 !important;
+  color: white !important;
+  pointer-events: none;
+}
+
+#win-message {
+  margin: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .card {
+    width: 22vw;
+    height: 22vw;
+  }
+  .card .front, .card .back {
+    font-size: 7vw;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #stats {
+    margin: 10px 0 0;
+  }
+  .card {
+    width: 26vw;
+    height: 26vw;
+  }
+  .card .front, .card .back {
+    font-size: 8vw;
+  }
+}
+
+

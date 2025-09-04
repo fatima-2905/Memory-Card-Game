@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🎮 Memory Card Game</title>
+  <link rel="stylesheet" href="memory.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>🧠 Memory Card Game</h1>
+    <p>Match all the pairs to win!</p>
+  </header>
+
+  <div class="controls">
+    <label for="level">Choose Level: </label>
+    <select id="level" onchange="startGame()">
+      <option value="easy">Easy (3x2)</option>
+      <option value="medium">Medium (4x3)</option>
+      <option value="hard">Hard (4x4)</option>
+      <option value="expert">Expert (6x4)</option>
+    </select>
+    <button onclick="startGame()">🔄 Restart</button>
+    <span id="stats">Moves: 0 | Time: 0s</span>
+  </div>
+
+  <div id="game-board"></div>
+
+  <div id="win-message" class="hidden">
+    <h2>🎉 Congratulations! 🎉</h2>
+    <p>You completed the level in <span id="final-moves"></span> moves & <span id="final-time"></span> seconds!</p>
+    <button onclick="startGame()">Play Again</button>
+  </div>
+
+  <footer>
+    <p>Made with ❤️ by Eefa Fatima | Project</p>
+  </footer>
+
+  <script src="memory.js"></script>
+</body>
+</html>
